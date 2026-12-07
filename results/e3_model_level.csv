@@ -1,0 +1,6 @@
+,dms_mean_spearman,clin_global,clin_within
+EVE,0.4489,0.9013,0.9308
+ESM1b,0.4388,0.9096,0.912
+GEMME,0.47,0.9079,0.9354
+TranceptEVE_L,0.4742,0.8765,0.9366
+PoET,0.4858,0.917,0.9369
