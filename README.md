@@ -62,5 +62,9 @@ Only code and aggregate metrics are in this repo. Per-variant scores stay in `da
 - AlphaGenome outputs summarised in `results/` are used subject to the
   [AlphaGenome Output Terms of Use](https://deepmind.google.com/science/alphagenome/output-terms): only
   aggregate metrics are reported, nothing is trained on them, and none of this is for clinical use.
+  See [results/LEGALLY_BINDING_TERMS_OF_USE.txt](results/LEGALLY_BINDING_TERMS_OF_USE.txt).
+
+The code is MIT licensed (see [LICENSE](LICENSE)). The MIT licence does not cover results derived from AlphaGenome,
+which stay under the terms above.
 
 Research only. Nothing here is medical advice or a clinical tool.

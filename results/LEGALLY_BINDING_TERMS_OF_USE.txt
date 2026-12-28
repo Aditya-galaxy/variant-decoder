@@ -1,0 +1,11 @@
+Legally Binding Terms of Use
+
+This notice covers every result in this repository that is derived from AlphaGenome output: the rows and columns
+labelled AlphaGenome, AG or AVI in e6_alphagenome.csv, e6_by_consequence.csv, e7_mpra.csv and e7_mpra_by_element.csv,
+and the same numbers where they are quoted in README.md, REPORT.md and WEEK3.md.
+
+By using this information, you agree to AlphaGenome Output Terms of Use found at
+http://deepmind.google.com/science/alphagenome/output-terms
+
+Modifications: these are summary metrics computed from AlphaGenome Atlas scores. No raw AlphaGenome output is included.
+They are for non-commercial research only and are not intended, validated or approved for clinical use.
