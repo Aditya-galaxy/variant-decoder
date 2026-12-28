@@ -2,7 +2,7 @@ Legally Binding Terms of Use
 
 This notice covers every result in this repository that is derived from AlphaGenome output: the rows and columns
 labelled AlphaGenome, AG or AVI in e6_alphagenome.csv, e6_by_consequence.csv, e7_mpra.csv and e7_mpra_by_element.csv,
-and the same numbers where they are quoted in README.md, REPORT.md and WEEK3.md.
+and the same numbers where they are quoted in README.md, REPORT.md, WEEK2.md and WEEK3.md.
 
 By using this information, you agree to AlphaGenome Output Terms of Use found at
 http://deepmind.google.com/science/alphagenome/output-terms
