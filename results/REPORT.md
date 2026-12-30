@@ -127,6 +127,25 @@ traits.
 
 ## Caveats
 
+- **The headline +0.05 is variant-weighted, and that weighting does most of the work.** Scoring one
+  variant per gene puts the gene prior at 0.860 and AlphaMissense at 0.982, a gap of +0.12
+  (`src/e2c_gene_weighted.py`, `results/e2c_gene_weighted.csv`). The prior's apparent strength comes
+  from genes that contribute many new variants, which are the genes whose old-label counts make the
+  prior confident. Read the +0.05 as a statement about this benchmark's composition, not about what a
+  missense predictor knows.
+- **"New" is membership in the 2025-01 release, not a judgment date.** 28.3% of new variants carry a
+  `LastEvaluated` date before 2025-01-01 and 4.8% before AlphaMissense's September 2023 release, which
+  is consistent with submission lag but also with a record having been present and unaggregated. Since
+  `build_clinvar.py` keeps only labelled-and-starred 2025-01 records, a variant absent from ClinVar and
+  one present as a 0-star or conflicting record are indistinguishable here. How many new variants had
+  no 2025-01 record at all is not established, and it is the number that would settle whether the test
+  set is unseen by AlphaMissense. The gap is stable across both date strata (0.050 and 0.046).
+- **The test set is dominated by one laboratory.** Ambry Genetics is the top submitter for 27,309 of
+  48,799 variants (56.0%), 98.2% of them benign, so their benign calls are 75.8% of every benign variant
+  in the set. AlphaMissense scores 0.992 on that slice (1.8% pathogenic) and 0.932 on the rest (60.2%
+  pathogenic), so 0.975 averages two unlike populations. Clustering the bootstrap by submitter rather
+  than by gene widens the gap interval from 0.042-0.060 to 0.031-0.101
+  (`results/e2c_gap_clustering.csv`); the gap survives, the stated precision does not.
 - The gene prior uses earlier labels from the same database. It is a baseline, not a usable predictor for
   genes with no labelled history (there AlphaMissense gets 0.99 on 2.5k variants).
 - The predictor-citation tag (E4) is a text match on submission descriptions.
