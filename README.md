@@ -7,12 +7,21 @@ AlphaGenome, CADD, Evo 2, Borzoi and others) against baselines that know nothing
 
 | question | baseline | best model | honest gap |
 |---|---|---|---|
-| ClinVar missense, labelled after 2025-01 (AUROC) | gene prior from earlier labels: **0.925** | AlphaMissense 0.975 | **+0.05** |
+| ClinVar missense, new in the 2025-01 to 2026-12 window (AUROC) | gene prior from earlier labels: **0.925** variant-weighted, **0.860** gene-weighted | AlphaMissense 0.975 / 0.982 | **+0.05** variant-weighted, **+0.12** gene-weighted |
 | TraitGym complex-trait noncoding variants (AUPRC) | phyloP-241m: **0.212** | AlphaGenome AVI 0.278 | **+0.066** |
 | Kircher 2019 MPRA, 21 elements (mean Spearman) | phyloP-241m: **0.113** | AlphaGenome CAGE track 0.277 | **+0.164** |
 
-- Most of a missense model's global ClinVar AUROC comes from knowing the gene. AlphaMissense adds a real
-  +0.05 and holds up within genes. popEVE adds +0.02. ESM-2 up to 150M is below the gene prior.
+- On the standard variant-weighted benchmark, a label-free gene prior reaches 0.925, within +0.05 of
+  AlphaMissense. **That closeness is a property of how the benchmark weights genes, not of what the
+  predictors know.** Score one variant per gene and the prior falls to 0.860 while AlphaMissense rises
+  to 0.982, so the gap widens to +0.12. Capping variants per gene traces it continuously: the prior
+  goes 0.837, 0.865, 0.893, 0.906, 0.914, 0.925 at caps of 1, 2, 5, 10, 20 and uncapped, while
+  AlphaMissense stays flat. Genes with many new variants are genes with many old labels, which is
+  where the prior is most confident, so its advantage is bought by the same ascertainment that put
+  those variants in the test set. See `src/e2c_gene_weighted.py` and `results/e2c_gene_weighted.csv`.
+- popEVE adds +0.02 variant-weighted. ESM-2 up to 150M is below the gene prior variant-weighted
+  (0.877 against 0.925) but **above it gene-weighted** (0.884 against 0.860), so that ranking is a
+  weighting artefact too.
 - New ClinVar labels look easy because 79% cite computational predictors. There is no sign of circularity
   specific to AlphaMissense.
 - Without training, no DNA model beats conservation on trait variants. Combining conservation with

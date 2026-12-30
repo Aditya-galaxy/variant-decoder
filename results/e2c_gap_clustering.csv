@@ -1,0 +1,3 @@
+cluster,n_clusters,gap,lo,hi
+gene,11049,0.0502,0.0418,0.0595
+submitter,543,0.054,0.031,0.1014
